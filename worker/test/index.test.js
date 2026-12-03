@@ -66,7 +66,7 @@ test("valid problem input is not forwarded or stored while AI is unconfigured", 
   assert.equal(response.status, 503);
   const result = await response.json();
   assert.equal(result.error, "AI_NOT_CONFIGURED");
-  assert.match(result.message, /not stored or sent/);
+  assert.match(result.message, /not sent to an AI provider/);
 });
 
 test("problem endpoint rejects oversized fields", async () => {
