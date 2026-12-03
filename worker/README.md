@@ -47,3 +47,21 @@ npm test
 7. Test before connecting the public website.
 
 No provider key, paid service, database, or deployment is configured by this scaffold.
+
+
+## Optional AI adapter (not active)
+
+The Worker now contains an optional Cloudflare Workers AI adapter using the candidate model `@cf/meta/llama-3.1-8b-instruct-fp8`.
+
+It is deliberately disabled unless both conditions are met:
+- the owner explicitly configures `TRAPA_AI_ENABLED=true`; and
+- a Cloudflare Workers AI binding is configured as `AI`.
+
+The adapter:
+- sends only the validated problem fields to the configured model;
+- uses a system instruction to mark unknowns and avoid unsupported research claims;
+- adds stronger caution for health, flood, water, structural, electrical and other safety-critical topics;
+- caps generated output and does not write prompts or responses to application logs or storage;
+- returns a generic error if the provider fails, without exposing provider diagnostics.
+
+**Do not enable this in production yet.** Before enabling it, deploy behind the approved origin, configure an effective rate limit/abuse control, review the model licence and Cloudflare terms, update the public privacy notice to name the provider, and test with synthetic examples. Keep the Cloudflare Free plan and do not configure paid billing without owner approval. The AI feature remains off by default.
