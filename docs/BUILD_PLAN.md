@@ -83,12 +83,13 @@ A user should be able to:
 ## Current status and next engineering tasks
 
 - [x] Responsive public preview deployed with GitHub Pages.
-- [x] Problem category selection and structured brief generation.
-- [x] PWA manifest, icon, and service worker foundation.
-- [ ] Improve the problem intake flow and add an “Other” category.
-- [ ] Add copy/export for problem briefs.
-- [ ] Select and design a secure AI backend before integrating any model.
-- [ ] Add research citations and safety-focused output checks.
+- [x] Problem category selection, including an “Other” category.
+- [x] Structured local problem-brief generation.
+- [x] Copy problem briefs.
+- [x] PWA manifest, icon, and service-worker foundation.
+- [x] GitHub Pages deployment verified after the repository privacy-history cleanup.
+- [ ] Design the secure AI backend and compare low-cost hosting/model options before choosing a provider.
+- [ ] Add source-backed research and safety-focused output checks.
 - [ ] Add automated tests and accessibility checks.
 - [ ] Package and test the Android app.
 
