@@ -100,3 +100,37 @@ test("browser requests from an unapproved origin are rejected", async () => {
   assert.equal(response.status, 403);
   assert.equal((await response.json()).error, "ORIGIN_NOT_ALLOWED");
 });
+
+
+test("demo mode returns a clearly labelled structured template plan", async () => {
+  const response = await app.fetch(request("/api/problem-solve", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      category: "Clean water",
+      problem: "A community needs more reliable access to drinking water.",
+      location: "Example town",
+      constraints: "Low budget"
+    })
+  }), { TRAPA_DEMO_MODE: "true" });
+
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.equal(result.mode, "mock_demo");
+  assert.match(result.notice, /not an AI-generated answer/);
+  assert.match(result.problem_definition, /community needs more reliable access/);
+  assert.ok(Array.isArray(result.possible_approaches));
+  assert.match(result.safety_and_review, /Do not assume water is safe/);
+  assert.match(result.evidence, /No external research sources/);
+});
+
+test("demo mode does not claim to provide researched cost estimates", async () => {
+  const response = await app.fetch(request("/api/problem-solve", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ problem: "A local transport problem" })
+  }), { TRAPA_DEMO_MODE: "true" });
+  const result = await response.json();
+  assert.match(result.materials_and_cost, /Not estimated/);
+  assert.equal(result.mode, "mock_demo");
+});
