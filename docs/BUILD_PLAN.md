@@ -90,10 +90,11 @@ A user should be able to:
 - [x] Secure AI backend design draft added.
 - [x] Isolated Cloudflare Workers-compatible API scaffold added; it is not deployed or connected to the public website.
 - [x] API input validation, request-size limits, no-store responses, and a clear not-configured response implemented.
-- [x] Ten API scaffold tests run successfully in GitHub Actions, including origin-restriction checks.
+- [x] API scaffold tests run successfully in GitHub Actions, including origin-restriction checks.
+- [x] Clearly labelled, local-only mock plan mode added for testing structured response format; it does not call an AI provider or claim researched facts.
 - [x] Preliminary hosting/model comparison documented; no provider selected and no account or paid service activated.
 - [ ] Select hosting and model only after reviewing terms, privacy, availability, and cost.
-- [ ] Add origin restrictions, rate limiting, abuse protection, structured AI output validation, and safety checks before deployment.
+- [ ] Add rate limiting, abuse protection, production-grade structured AI output validation, and safety checks before deployment.
 - [ ] Add source-backed research and accessibility checks.
 - [ ] Connect and test the AI endpoint with the public website.
 - [ ] Package and test the Android app.
