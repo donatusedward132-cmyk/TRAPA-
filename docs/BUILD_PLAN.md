@@ -88,6 +88,7 @@ A user should be able to:
 - [x] Clearly labelled template-based solution-plan preview on the website; it is not AI-generated or verified research.
 - [x] PWA service-worker cache refresh strategy so deployed website updates can replace older cached previews.
 - [x] PWA manifest, icon, and service-worker foundation.
+- [x] Initial public privacy notice linked from the website and included in the offline cache.
 - [x] GitHub Pages deployment verified after the repository privacy-history cleanup.
 - [x] Secure AI backend design draft added.
 - [x] Isolated Cloudflare Workers-compatible API scaffold added; it is not deployed or connected to the public website.
@@ -99,7 +100,8 @@ A user should be able to:
 - [ ] Add rate limiting, abuse protection, production-grade structured AI output validation, and safety checks before deployment.
 - [ ] Add source-backed research and accessibility checks.
 - [ ] Connect and test the AI endpoint with the public website.
-- [ ] Package and test the Android app.
+- [ ] Choose and confirm the permanent Android application ID/package name.
+- [ ] Package and test the Android app (including an Android App Bundle for Play Console).
 
 ## Monetization preparation
 
