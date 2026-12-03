@@ -94,14 +94,19 @@ A user should be able to:
 - [x] Isolated Cloudflare Workers-compatible API scaffold added; it is not deployed or connected to the public website.
 - [x] API input validation, request-size limits, no-store responses, and a clear not-configured response implemented.
 - [x] API scaffold tests run successfully in GitHub Actions, including origin-restriction checks.
+- [x] Optional Cloudflare Workers AI adapter added behind an explicit owner-controlled disabled-by-default flag; mock tests verify it without sending real data.
+- [x] Cloudflare Workers AI candidate reviewed for free allocation and published data-handling commitments; provider is still not activated or deployed.
+- [x] Cloudflare Worker configuration added with AI disabled and exact web/Android CORS origins.
 - [x] Clearly labelled, local-only mock plan mode added for testing structured response format; it does not call an AI provider or claim researched facts.
 - [x] Preliminary hosting/model comparison documented; no provider selected and no account or paid service activated.
 - [ ] Select hosting and model only after reviewing terms, privacy, availability, and cost.
 - [ ] Add rate limiting, abuse protection, production-grade structured AI output validation, and safety checks before deployment.
 - [ ] Add source-backed research and accessibility checks.
 - [ ] Connect and test the AI endpoint with the public website.
-- [ ] Choose and confirm the permanent Android application ID/package name.
-- [ ] Package and test the Android app (including an Android App Bundle for Play Console).
+- [x] Provisional Android application ID set to `com.trapa.app` (owner confirmation required before release).
+- [x] Capacitor Android packaging pipeline added; first debug APK built successfully in GitHub Actions.
+- [ ] Test the debug APK on a real Android device and confirm app icon, navigation, and behavior.
+- [ ] Produce a securely signed Android App Bundle (AAB) for Play Console.
 
 ## Monetization preparation
 
