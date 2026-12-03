@@ -5,9 +5,14 @@ This folder contains an isolated Cloudflare Workers-compatible API foundation. I
 ## Routes
 
 - `GET /api/health` — confirms that the API shell is reachable.
-- `POST /api/problem-solve` — validates a problem brief and currently returns `503 AI_NOT_CONFIGURED`.
+- `POST /api/problem-solve` — validates a problem brief. By default it returns `503 AI_NOT_CONFIGURED`.
+- Optional local demo mode: when the Worker environment variable `TRAPA_DEMO_MODE` is set to `true`, the endpoint returns a clearly labelled template-based plan. It is not an AI answer, does not call an external provider, and does not provide verified research.
 
 The problem endpoint deliberately does not store, log, forward, or process submitted descriptions with an AI provider. This keeps the scaffold safe until the owner approves a provider, hosting setup, privacy terms, and any costs.
+
+## Demo mode
+
+The mock mode is for testing the request/response shape only. It uses generic prompts and category-specific caution text; it does not verify facts, research local conditions, or estimate real costs. Keep it disabled in production unless deliberately demonstrating the preview to testers.
 
 ## Input limits
 
