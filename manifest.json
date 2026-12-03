@@ -1,1 +1,17 @@
-{"name":"TRAPA","short_name":"TRAPA","start_url":"./","display":"standalone","background_color":"#07152f","theme_color":"#07152f","description":"Imagine It. Design It. Build It."}
+{
+  "name": "TRAPA",
+  "short_name": "TRAPA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07152f",
+  "theme_color": "#07152f",
+  "description": "Imagine It. Design It. Build It.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
