@@ -25,6 +25,12 @@ Requires Node.js 20 or later:
 npm test
 ```
 
+## Browser-origin protection
+
+- Browser requests carrying an `Origin` header are rejected unless it exactly matches the `TRAPA_ALLOWED_ORIGIN` Worker environment variable.
+- CORS preflight is supported for `/api/problem-solve` only when that exact origin is configured.
+- Before deployment, configure `TRAPA_ALLOWED_ORIGIN` to `https://donatusedward132-cmyk.github.io` (the origin only; no repository path). The API is not deployed or connected yet.
+
 ## Before deployment
 
 1. Choose and review the hosting account and its terms.
