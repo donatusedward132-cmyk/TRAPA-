@@ -142,11 +142,15 @@ export default {
   async fetch(request, env = {}) {
     const url = new URL(request.url);
     const origin = request.headers.get("origin");
-    const allowedOrigin = env.TRAPA_ALLOWED_ORIGIN;
+    const configuredOrigins = [
+      ...(typeof env.TRAPA_ALLOWED_ORIGINS === "string" ? env.TRAPA_ALLOWED_ORIGINS.split(",") : []),
+      ...(typeof env.TRAPA_ALLOWED_ORIGIN === "string" ? [env.TRAPA_ALLOWED_ORIGIN] : [])
+    ].map(value => value.trim()).filter(Boolean);
+    const allowedOrigin = origin && configuredOrigins.includes(origin) ? origin : null;
     const headers = corsHeaders(origin, allowedOrigin);
 
-    // Browser-originated requests are accepted only from the exact configured site.
-    if (origin && (!allowedOrigin || origin !== allowedOrigin)) {
+    // Browser-originated requests are accepted only from an exact configured origin.
+    if (origin && !allowedOrigin) {
       return json({ error: "ORIGIN_NOT_ALLOWED" }, 403);
     }
 
