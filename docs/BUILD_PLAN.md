@@ -56,7 +56,7 @@ A user should be able to:
 - Responsive web interface, problem categories, and local problem-brief builder.
 - GitHub Pages deployment workflow.
 - Progressive Web App manifest and basic offline shell.
-- The current preview does **not** yet contain an AI model, database, accounts, or live research.
+- The current public preview does **not** yet contain a live AI model, database, accounts, or live research.
 
 ### Stage 2 — Useful AI MVP
 
@@ -84,13 +84,18 @@ A user should be able to:
 
 - [x] Responsive public preview deployed with GitHub Pages.
 - [x] Problem category selection, including an “Other” category.
-- [x] Structured local problem-brief generation.
-- [x] Copy problem briefs.
+- [x] Structured local problem-brief generation and copy action.
 - [x] PWA manifest, icon, and service-worker foundation.
 - [x] GitHub Pages deployment verified after the repository privacy-history cleanup.
-- [ ] Design the secure AI backend and compare low-cost hosting/model options before choosing a provider.
-- [ ] Add source-backed research and safety-focused output checks.
-- [ ] Add automated tests and accessibility checks.
+- [x] Secure AI backend design draft added.
+- [x] Isolated Cloudflare Workers-compatible API scaffold added; it is not deployed or connected to the public website.
+- [x] API input validation, request-size limits, no-store responses, and a clear not-configured response implemented.
+- [x] Eight local automated API tests passed.
+- [x] Preliminary hosting/model comparison documented; no provider selected and no account or paid service activated.
+- [ ] Select hosting and model only after reviewing terms, privacy, availability, and cost.
+- [ ] Add origin restrictions, rate limiting, abuse protection, structured AI output validation, and safety checks before deployment.
+- [ ] Add source-backed research and accessibility checks.
+- [ ] Connect and test the AI endpoint with the public website.
 - [ ] Package and test the Android app.
 
 ## Decisions requiring owner approval
