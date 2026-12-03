@@ -1,6 +1,6 @@
 # TRAPA — Secure AI Backend Design (Draft)
 
-**Status:** Planning only. No AI provider, hosting service, paid plan, API key, or user-data store has been selected or activated.
+**Status:** Backend scaffold and automated checks are in the repository. No AI provider, hosting service, paid plan, API key, or user-data store has been selected or activated.
 
 ## Goal
 
@@ -39,7 +39,7 @@ The first AI response should contain:
 - Never put keys in HTML, JavaScript, the PWA manifest, GitHub commits, or Android app files.
 - Do not ask users for passwords, identity numbers, or unnecessary personal information.
 - Do not save user problem descriptions in the first version unless a later feature explicitly requires it and the owner approves.
-- Apply request-size limits, rate limits, abuse protection, and safe error messages.
+- Apply request-size limits, strict configured-origin checks, rate limits, abuse protection, and safe error messages.
 - Do not log full user prompts or sensitive content by default.
 - Keep provider calls behind a replaceable adapter so TRAPA is not locked to one vendor.
 - Do not enable a paid service until the owner has reviewed and approved the provider, expected costs, and limits.
@@ -57,7 +57,7 @@ The first AI response should contain:
 1. Compare hosting options that can run a small server-side function and keep secrets private.
 2. Compare model providers, free allowances, pricing, data handling, and regional availability.
 3. Present the recommended option and expected monthly cost (including a zero-cost test path if feasible) for owner approval.
-4. Implement the endpoint with a mock provider first, so the request/response flow can be tested without spending money.
+4. Implement the endpoint with a mock provider first, so the request/response flow can be tested without spending money. The scaffold now includes exact-origin browser restrictions and automated checks.
 5. Add the real provider only after explicit approval and secure secret configuration.
 6. Test ordinary problems, ambiguous inputs, unsafe requests, oversized requests, and provider failures.
 7. Connect the website UI to the endpoint and clearly label AI-generated content.
