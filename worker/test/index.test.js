@@ -77,3 +77,26 @@ test("problem endpoint rejects oversized fields", async () => {
   }));
   assert.equal(response.status, 400);
 });
+
+
+test("browser preflight is allowed only for the configured TRAPA origin", async () => {
+  const response = await app.fetch(request("/api/problem-solve", {
+    method: "OPTIONS",
+    headers: { origin: "https://trapa.example", "access-control-request-method": "POST" }
+  }), { TRAPA_ALLOWED_ORIGIN: "https://trapa.example" });
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get("access-control-allow-origin"), "https://trapa.example");
+});
+
+test("browser requests from an unapproved origin are rejected", async () => {
+  const response = await app.fetch(request("/api/problem-solve", {
+    method: "POST",
+    headers: {
+      origin: "https://untrusted.example",
+      "content-type": "application/json"
+    },
+    body: JSON.stringify({ problem: "Test problem" })
+  }), { TRAPA_ALLOWED_ORIGIN: "https://trapa.example" });
+  assert.equal(response.status, 403);
+  assert.equal((await response.json()).error, "ORIGIN_NOT_ALLOWED");
+});
