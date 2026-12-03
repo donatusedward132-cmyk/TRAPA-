@@ -25,7 +25,7 @@ Work with reputable organisations that sponsor a clearly labelled challenge, suc
 ### 4. Builder and expert network
 If a vetted network is established later, TRAPA could charge a transparent referral or project-service fee when users choose to connect with a qualified designer, engineer, fabricator, or other professional. Do not launch this until identity checks, quality standards, liability, and dispute handling are designed.
 
-## Practical order of work
+## First revenue and 24-month execution plan\n\nSee [FIRST_REVENUE_PLAN.md](FIRST_REVENUE_PLAN.md) for the staged pilot offer, customer segments, 24-month milestones, South African payment research and weekly business dashboard. The near-term commercial priority is a fixed-scope organisational pilot, not waiting for app-store downloads.\n\n## Practical order of work
 
 1. Build and test a genuinely useful AI problem-solving experience.
 2. Invite a small group to try it and collect feedback with minimal personal data.
