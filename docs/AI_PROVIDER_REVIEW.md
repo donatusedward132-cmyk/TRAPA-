@@ -65,3 +65,23 @@ For a no-spend technical evaluation, investigate Cloudflare Workers Free plus Gr
 - Set hard spending controls before any paid usage.
 - Approve any payment method or paid upgrade explicitly.
 - Approve the public AI launch after safety and reliability testing.
+
+
+## Updated candidate: Cloudflare Workers AI
+
+Official Cloudflare documentation reviewed on 3 December 2026 states:
+- Workers AI is available on Free and Paid Workers plans.
+- The Free allocation is 10,000 Neurons per day. On the Free plan, exceeding the allocation causes further operations to fail; Paid Workers usage above the free allocation is billed at $0.011 per 1,000 Neurons.
+- For standard inference requests that do not use stateful features, Cloudflare says it does not retain prompt inputs or outputs after processing and does not use Customer Content to train AI models.
+- Content may be stored if the application enables logging/caching, uses storage services, or selects stateful features. TRAPA must not enable those features for problem content.
+- A Workers AI binding is available to Worker code as `env.AI`; the model is called through `env.AI.run()`.
+
+This is currently the strongest first candidate for TRAPA's privacy and low-cost prototype, subject to review of the current self-serve agreement, third-party model license, and account configuration. It is not activated. The existing Worker now contains an owner-disabled adapter for a candidate Cloudflare model. The adapter remains off unless `TRAPA_AI_ENABLED=true` and an AI binding is configured.
+
+For the initial test, use only invented sample problems. Keep the Cloudflare Free plan, do not add a payment method or upgrade, and stop when the free daily allocation is exhausted. Do not enable AI Gateway prompt logging, caching, R2, KV, Durable Objects, or other content storage for problem submissions.
+
+Official references:
+- https://developers.cloudflare.com/workers-ai/platform/pricing/
+- https://developers.cloudflare.com/workers-ai/platform/data-usage/
+- https://developers.cloudflare.com/workers-ai/configuration/bindings/
+- https://developers.cloudflare.com/workers-ai/models/
