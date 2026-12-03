@@ -1,0 +1,100 @@
+# TRAPA — Product and Build Plan
+
+**Vision:** Imagine It. Design It. Build It.
+
+TRAPA helps people turn serious real-world problems into researched, practical, testable solutions. The product should be useful globally, accessible on modest phones and affordable to operate.
+
+## Product principles
+
+- Start with the problem and the people affected, not with a flashy invention.
+- Explain uncertainty. Separate verified facts, assumptions, and ideas.
+- Prefer affordable, repairable, locally available materials where appropriate.
+- Include safety, accessibility, maintenance, and environmental impact in every plan.
+- Never present an untested concept as a proven solution.
+- Protect users' personal information. Do not ask for sensitive details unless essential.
+
+## First release: AI problem-solving assistant
+
+A user should be able to:
+
+1. Describe a problem in ordinary language and choose a topic or choose “Other”.
+2. Add an optional location and constraints such as budget, power, materials, or time.
+3. Receive a structured response containing:
+   - a plain-language problem definition;
+   - people affected and key unknowns;
+   - clarifying questions where necessary;
+   - possible approaches with trade-offs;
+   - a low-cost first test or prototype plan;
+   - materials, estimated cost ranges, and maintenance considerations where evidence supports them;
+   - safety warnings and when qualified local help is required;
+   - sources for factual research when web research is used.
+4. Save or copy a problem brief and return to it later.
+
+## Initial topic areas
+
+- Flood safety and preparedness
+- Clean water access
+- Healthcare access and health information navigation
+- Night travel and worker safety
+- Home safety
+- Energy access
+- Agriculture and food systems
+- Other real-world problems
+
+## Trust and safety requirements
+
+- For emergencies, direct people to local emergency services and immediate established safety guidance; do not delay urgent action with brainstorming.
+- Healthcare features must not diagnose, prescribe, or replace a clinician. They should help users find reliable information and prepare to seek care.
+- Water-treatment and engineering suggestions must state testing requirements and limitations; never claim water is safe without appropriate verification.
+- Flood, electrical, structural, and machinery plans must include professional review where needed.
+- Clearly label AI-generated ideas and uncertainty. Cite sources for researched factual claims.
+
+## Technical stages
+
+### Stage 1 — Public preview (current)
+
+- Responsive web interface, problem categories, and local problem-brief builder.
+- GitHub Pages deployment workflow.
+- Progressive Web App manifest and basic offline shell.
+- The current preview does **not** yet contain an AI model, database, accounts, or live research.
+
+### Stage 2 — Useful AI MVP
+
+- Build a small server-side API so any AI provider key remains private and is never shipped in the browser or mobile app.
+- Add input validation, rate limits, abuse protection, and clear privacy notices.
+- Add structured prompts and output validation for the problem-solving workflow.
+- Add source-backed research only after a safe, reliable search integration is selected.
+- Test with representative problems across all initial topic areas.
+- Keep costs controlled with usage limits and a free/low-cost operating plan. Do not activate paid services without the owner's approval.
+
+### Stage 3 — Accounts and saved work
+
+- Decide whether accounts are needed for the first public release.
+- If needed, add secure authentication, user-controlled saved briefs, deletion/export, and minimal data collection.
+- Add feedback so users can report inaccurate or unsafe suggestions.
+
+### Stage 4 — Android app and Play Store
+
+- Package the tested web product as an Android app using an appropriate maintained wrapper (evaluate Trusted Web Activity or Capacitor).
+- Configure app identity, icons, signing, privacy policy, and store listing.
+- Produce and test an Android App Bundle (AAB) on real devices.
+- The owner must control the Play Console account, pay any required registration fee, and approve the final release. No purchase or publication should happen without explicit approval.
+
+## Current status and next engineering tasks
+
+- [x] Responsive public preview deployed with GitHub Pages.
+- [x] Problem category selection and structured brief generation.
+- [x] PWA manifest, icon, and service worker foundation.
+- [ ] Improve the problem intake flow and add an “Other” category.
+- [ ] Add copy/export for problem briefs.
+- [ ] Select and design a secure AI backend before integrating any model.
+- [ ] Add research citations and safety-focused output checks.
+- [ ] Add automated tests and accessibility checks.
+- [ ] Package and test the Android app.
+
+## Decisions requiring owner approval
+
+- Any paid AI/API, hosting, domain, database, or developer-account costs.
+- Any collection of personal data or launch of user accounts.
+- Any public release that makes claims about safety, health, or engineering outcomes.
+- Final Google Play submission and publication.
