@@ -90,13 +90,19 @@ A user should be able to:
 - [x] Secure AI backend design draft added.
 - [x] Isolated Cloudflare Workers-compatible API scaffold added; it is not deployed or connected to the public website.
 - [x] API input validation, request-size limits, no-store responses, and a clear not-configured response implemented.
-- [x] Eight local automated API tests passed.
+- [x] Ten API scaffold tests run successfully in GitHub Actions, including origin-restriction checks.
 - [x] Preliminary hosting/model comparison documented; no provider selected and no account or paid service activated.
 - [ ] Select hosting and model only after reviewing terms, privacy, availability, and cost.
 - [ ] Add origin restrictions, rate limiting, abuse protection, structured AI output validation, and safety checks before deployment.
 - [ ] Add source-backed research and accessibility checks.
 - [ ] Connect and test the AI endpoint with the public website.
 - [ ] Package and test the Android app.
+
+## Monetization preparation
+
+- A responsible monetization plan is documented in `docs/MONETIZATION_PLAN.md`.
+- Potential paths include an optional Pro plan, paid organisational workspaces, clearly labelled sponsored challenges, and a vetted expert network.
+- No payment provider, price, subscription, or paid service has been activated. Revenue is not guaranteed; validate real demand before spending.
 
 ## Decisions requiring owner approval
 
