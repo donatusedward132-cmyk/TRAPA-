@@ -197,3 +197,19 @@ test("AI provider errors are returned without leaking provider details", async (
   assert.equal(result.error, "AI_TEMPORARILY_UNAVAILABLE");
   assert.doesNotMatch(JSON.stringify(result), /secret provider diagnostic/);
 });
+
+
+test("CORS accepts only the exact configured website and Android origins", async () => {
+  const allowed = await app.fetch(request("/api/problem-solve", {
+    method: "OPTIONS",
+    headers: { origin: "https://localhost", "access-control-request-method": "POST" }
+  }), { TRAPA_ALLOWED_ORIGINS: "https://donatusedward132-cmyk.github.io,https://localhost" });
+  assert.equal(allowed.status, 204);
+  assert.equal(allowed.headers.get("access-control-allow-origin"), "https://localhost");
+
+  const rejected = await app.fetch(request("/api/problem-solve", {
+    method: "OPTIONS",
+    headers: { origin: "https://evil.example", "access-control-request-method": "POST" }
+  }), { TRAPA_ALLOWED_ORIGINS: "https://donatusedward132-cmyk.github.io,https://localhost" });
+  assert.equal(rejected.status, 403);
+});
