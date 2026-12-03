@@ -1,0 +1,38 @@
+# TRAPA API foundation
+
+This folder contains an isolated Cloudflare Workers-compatible API foundation. It is not deployed and is not connected to the public website.
+
+## Routes
+
+- `GET /api/health` — confirms that the API shell is reachable.
+- `POST /api/problem-solve` — validates a problem brief and currently returns `503 AI_NOT_CONFIGURED`.
+
+The problem endpoint deliberately does not store, log, forward, or process submitted descriptions with an AI provider. This keeps the scaffold safe until the owner approves a provider, hosting setup, privacy terms, and any costs.
+
+## Input limits
+
+- `problem`: required, up to 3,000 characters
+- `category`: optional, up to 80 characters
+- `location`: optional, up to 120 characters
+- `constraints`: optional, up to 500 characters
+- Request body: up to 12,000 bytes
+
+## Test
+
+Requires Node.js 20 or later:
+
+```sh
+npm test
+```
+
+## Before deployment
+
+1. Choose and review the hosting account and its terms.
+2. Configure a strict allowed-origin policy for the TRAPA website.
+3. Add abuse protection and rate limiting.
+4. Select an AI provider and review its data handling and costs.
+5. Store the provider key as a platform secret, never in source code.
+6. Implement response validation and safety checks.
+7. Test before connecting the public website.
+
+No provider key, paid service, database, or deployment is configured by this scaffold.
