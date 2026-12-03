@@ -134,3 +134,66 @@ test("demo mode does not claim to provide researched cost estimates", async () =
   assert.match(result.materials_and_cost, /Not estimated/);
   assert.equal(result.mode, "mock_demo");
 });
+
+
+test("AI stays disabled unless the owner explicitly enables it", async () => {
+  let called = false;
+  const response = await app.fetch(request("/api/problem-solve", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ problem: "A community needs safer night travel." })
+  }), {
+    AI: { run: async () => { called = true; return { response: "Should not run" }; } }
+  });
+
+  assert.equal(response.status, 503);
+  assert.equal(called, false);
+  assert.equal((await response.json()).error, "AI_NOT_CONFIGURED");
+});
+
+test("enabled AI uses the private Worker binding and returns a labelled answer", async () => {
+  let received;
+  const response = await app.fetch(request("/api/problem-solve", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      category: "Night safety",
+      problem: "Workers need a safer way to travel after dark.",
+      location: "Example town",
+      constraints: "Low budget"
+    })
+  }), {
+    TRAPA_AI_ENABLED: "true",
+    AI: {
+      run: async (model, input) => {
+        received = { model, input };
+        return { response: "Problem understanding: safer routes and better lighting need local assessment." };
+      }
+    }
+  });
+
+  assert.equal(response.status, 200);
+  assert.equal(received.model, "@cf/meta/llama-3.1-8b-instruct-fp8");
+  assert.match(received.input.messages[1].content, /Workers need a safer way/);
+  const result = await response.json();
+  assert.equal(result.mode, "ai");
+  assert.equal(result.stored, false);
+  assert.match(result.notice, /AI-generated starting guidance/);
+  assert.match(result.answer, /local assessment/);
+});
+
+test("AI provider errors are returned without leaking provider details", async () => {
+  const response = await app.fetch(request("/api/problem-solve", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ problem: "A sample community problem." })
+  }), {
+    TRAPA_AI_ENABLED: "true",
+    AI: { run: async () => { throw new Error("secret provider diagnostic"); } }
+  });
+
+  assert.equal(response.status, 502);
+  const result = await response.json();
+  assert.equal(result.error, "AI_TEMPORARILY_UNAVAILABLE");
+  assert.doesNotMatch(JSON.stringify(result), /secret provider diagnostic/);
+});
