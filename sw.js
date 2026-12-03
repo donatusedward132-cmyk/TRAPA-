@@ -1,5 +1,5 @@
-const CACHE = "trapa-preview-v2";
-const FILES = ["./", "./index.html", "./manifest.json"];
+const CACHE = "trapa-preview-v3";
+const FILES = ["./", "./index.html", "./privacy.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
