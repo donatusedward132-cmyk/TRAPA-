@@ -29,6 +29,63 @@ function corsHeaders(origin, allowedOrigin) {
   };
 }
 
+
+function buildDemoPlan(input) {
+  const category = typeof input.category === "string" && input.category.trim()
+    ? input.category.trim()
+    : "General problem";
+  const location = typeof input.location === "string" && input.location.trim()
+    ? input.location.trim()
+    : "Not specified";
+  const constraints = typeof input.constraints === "string" && input.constraints.trim()
+    ? input.constraints.trim()
+    : "Not specified";
+
+  let safety = "Check local rules and involve qualified professionals where the problem could affect health, structures, electricity, machinery, or public safety. Do not treat this template as verified advice.";
+  if (/health|medical|care/i.test(category)) {
+    safety = "This is not medical advice. Do not use this plan to diagnose, prescribe, or delay urgent care. Confirm health information with qualified healthcare professionals.";
+  } else if (/water/i.test(category)) {
+    safety = "Do not assume water is safe based on appearance or this plan. Use appropriate laboratory or approved testing and follow local public-health guidance.";
+  } else if (/flood/i.test(category)) {
+    safety = "Never enter floodwater or rely on an untested device for protection. Follow official local warnings and evacuation instructions; get engineering review for physical barriers or structures.";
+  }
+
+  return {
+    mode: "mock_demo",
+    notice: "Template-based demonstration only. This is not an AI-generated answer, verified research, professional advice, or a tested solution.",
+    problem_definition: "You described this challenge: " + input.problem.trim(),
+    context: { category, location, constraints },
+    affected_people: "Not established from the information provided. Identify who experiences the problem directly and who may be indirectly affected.",
+    important_unknowns: [
+      "When and how often does the problem occur?",
+      "Who is most affected, and what do they currently do?",
+      "What solutions already exist locally?",
+      "What budget, materials, skills, and time are genuinely available?"
+    ],
+    possible_approaches: [
+      {
+        name: "Understand the current situation",
+        action: "Speak with affected people and document when, where, and how the problem happens.",
+        trade_off: "Low cost and helps avoid designing for the wrong problem, but takes time and careful listening."
+      },
+      {
+        name: "Adapt an existing solution",
+        action: "Research solutions already used in similar settings and assess whether one can be adapted locally.",
+        trade_off: "May be faster than inventing from scratch, but local conditions and maintenance needs may differ."
+      },
+      {
+        name: "Run a small controlled pilot",
+        action: "Compare one or two low-risk ideas on a small scale before considering wider use.",
+        trade_off: "Can reveal practical problems early, but a small test cannot prove long-term safety or effectiveness."
+      }
+    ],
+    first_test: "Before building anything, interview a small number of affected people, record the main causes and existing workarounds, then define one measurable improvement to test safely.",
+    materials_and_cost: "Not estimated. The location, design, quantities, supplier prices, and professional requirements are not yet known. Get local quotations before budgeting.",
+    safety_and_review: safety,
+    evidence: "No external research sources were consulted for this demonstration. Verify factual claims with reliable local sources before acting."
+  };
+}
+
 export default {
   async fetch(request, env = {}) {
     const url = new URL(request.url);
@@ -103,6 +160,11 @@ export default {
         error: "INVALID_INPUT",
         message: "Check that the problem is provided and each field is within its length limit."
       }, 400, headers);
+    }
+
+    // Optional local template demonstration. No external AI call or storage is used.
+    if (env.TRAPA_DEMO_MODE === "true") {
+      return json(buildDemoPlan(input), 200, headers);
     }
 
     // Deliberately no AI provider is connected yet. Do not store, log, or forward
