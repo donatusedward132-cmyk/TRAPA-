@@ -85,6 +85,8 @@ A user should be able to:
 - [x] Responsive public preview deployed with GitHub Pages.
 - [x] Problem category selection, including an “Other” category.
 - [x] Structured local problem-brief generation and copy action.
+- [x] Clearly labelled template-based solution-plan preview on the website; it is not AI-generated or verified research.
+- [x] PWA service-worker cache refresh strategy so deployed website updates can replace older cached previews.
 - [x] PWA manifest, icon, and service-worker foundation.
 - [x] GitHub Pages deployment verified after the repository privacy-history cleanup.
 - [x] Secure AI backend design draft added.
