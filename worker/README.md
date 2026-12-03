@@ -65,3 +65,12 @@ The adapter:
 - returns a generic error if the provider fails, without exposing provider diagnostics.
 
 **Do not enable this in production yet.** Before enabling it, deploy behind the approved origin, configure an effective rate limit/abuse control, review the model licence and Cloudflare terms, update the public privacy notice to name the provider, and test with synthetic examples. Keep the Cloudflare Free plan and do not configure paid billing without owner approval. The AI feature remains off by default.
+
+
+## Cloudflare deployment configuration
+
+The file `wrangler.jsonc` defines the Worker entry point and an `AI` binding. The binding is present in configuration, but `TRAPA_AI_ENABLED` is explicitly `false`. The exact CORS allowlist currently includes the GitHub Pages origin and Capacitor's local Android origin (`https://localhost`).
+
+The Worker has **not** been deployed. Before public deployment, configure and test an effective rate limit/abuse control, verify the account's current free-plan limits, and update the public privacy notice to name Cloudflare as an AI processor before enabling AI. Do not add a payment method or upgrade without owner approval.
+
+When the owner has approved the Cloudflare account setup, deployment can be performed from this directory with Wrangler. Keep AI disabled for the first deployment and test only the health route and synthetic data until safeguards and disclosures are complete.
